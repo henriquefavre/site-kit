@@ -24,7 +24,7 @@ function loadTurnstile(host: HTMLElement, siteKey: string) {
   document.head.appendChild(s);
 }
 
-/** Wires #contact-form to POST ./api/contact (handled by site-kit/worker). */
+/** Wires #contact-form to POST /api/contact (handled by site-kit/worker). */
 export function setupContact(CONTACT: ContactConfig) {
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   if (!form) return;
@@ -47,7 +47,7 @@ export function setupContact(CONTACT: ContactConfig) {
 
     btn.disabled = true; btn.textContent = 'Sending…'; status.textContent = '';
     try {
-      const res = await fetch('./api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
